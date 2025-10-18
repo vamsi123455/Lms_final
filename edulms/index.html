@@ -1,0 +1,4124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHub LMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All the existing CSS styles remain the same */
+        /* BASE STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif; 
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* AUTH CONTAINER (for Login/Signup) */
+        .auth-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin: 20px auto;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            z-index: 0;
+        }
+
+        .auth-form {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #007bff;
+            font-size: 32px;
+            font-weight: 800;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #007bff, #764ba2);
+            border-radius: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+            font-size: 14px;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e1e5ee;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: #f8f9fa;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+            background-color: white;
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 42px;
+            color: #7f8c8d;
+            font-size: 18px;
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, #007bff, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+        }
+
+        .auth-button:active {
+            transform: translateY(0);
+        }
+
+        .auth-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .auth-button:hover::after {
+            left: 100%;
+        }
+
+        .switch-link {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 15px;
+            color: #7f8c8d;
+        }
+
+        .switch-link a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .switch-link a:hover {
+            color: #764ba2;
+        }
+
+        .switch-link a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #764ba2;
+            transition: width 0.3s;
+        }
+
+        .switch-link a:hover::after {
+            width: 100%;
+        }
+
+        /* Profile Picture Styles */
+        .profile-picture-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-picture-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background-color: #f8f9fa;
+            border: 3px solid #007bff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-picture-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-picture-preview i {
+            font-size: 40px;
+            color: #7f8c8d;
+        }
+
+        .profile-picture-upload {
+            display: none;
+        }
+
+        .profile-picture-label {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .profile-picture-label:hover {
+            background: #0056b3;
+        }
+
+        /* Social Login */
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .google {
+            background: linear-gradient(to right, #dd4b39, #d14836);
+        }
+
+        .facebook {
+            background: linear-gradient(to right, #3b5998, #2d4373);
+        }
+
+        .twitter {
+            background: linear-gradient(to right, #1da1f2, #0d8bd9);
+        }
+
+        /* DASHBOARD & MAIN APP STYLES */
+        .main-container {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #ffffff;
+            display: flex; 
+            flex-direction: column;
+        }
+        
+        .dashboard-container, #test-view, #results-view, #attendance-view, #profile-view, #courses-view, #assignments-view, #grading-view, #materials-view, #assessments-view, #pyps-view {
+            display: none; 
+        }
+        
+        .dashboard-container.active, #test-view.active, #results-view.active, #attendance-view.active, #profile-view.active, #courses-view.active, #assignments-view.active, #grading-view.active, #materials-view.active, #assessments-view.active, #pyps-view.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: #ffffff;
+            border-bottom: 2px solid #e0e6ed;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #007bff;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: none; /* Hide top navigation links */
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info span {
+            margin-right: 20px;
+            font-weight: 500;
+            color: #34495e;
+        }
+
+        .role-tag {
+            background-color: #e6f3ff;
+            color: #007bff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 2px solid #dc3545;
+            color: #dc3545;
+            cursor: pointer;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-layout {
+            display: flex;
+            flex: 1;
+        }
+
+        /* Left Sidebar */
+        .sidebar {
+            width: 320px;
+            background-color: #f8f9fa;
+            border-right: 1px solid #e0e6ed;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-section {
+            padding: 20px;
+            border-bottom: 1px solid #e0e6ed;
+            text-align: center;
+        }
+
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #007bff;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            overflow: hidden;
+            border: 3px solid #007bff;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-name {
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 5px;
+        }
+
+        .profile-role {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: #5a6a7c;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-item:hover {
+            background-color: #e6f3ff;
+            color: #007bff;
+            border-left-color: #007bff;
+        }
+
+        .nav-item.active {
+            background-color: #e6f3ff;
+            color: #007bff;
+            border-left-color: #007bff;
+            font-weight: 600;
+        }
+
+        .nav-item i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, #f0f7ff, #e0e9f5);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 700;
+        }
+
+        .welcome-section p {
+            color: #5a6a7c;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .action-btn {
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .attendance-btn {
+            background-color: #ffc107;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .attendance-btn:hover {
+            background-color: #e0a800;
+        }
+        
+        /* Course Tabs and List */
+        .course-tabs {
+            border-bottom: 2px solid #e0e6ed;
+            margin-bottom: 20px;
+            display: flex;
+        }
+        .course-tabs span {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #7f8c8d;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            margin-right: 15px;
+        }
+        .course-tabs span.active-tab {
+            color: #007bff;
+            border-bottom: 3px solid #007bff;
+        }
+        
+        .course-list {
+            padding: 20px 0;
+            color: #7f8c8d;
+            font-style: italic;
+            display: none;
+        }
+        
+        .course-list.active-course-list {
+            display: block;
+        }
+
+        /* Base style for a single course item */
+        .course-card {
+            background-color: #f7f9fc;
+            border: 1px solid #e0e6ed;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            font-style: normal;
+        }
+
+        .course-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .course-info h4 {
+            color: #007bff;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .course-info p {
+            color: #5a6a7c;
+            font-size: 14px;
+        }
+
+        /* Enroll/View Button */
+        .course-action-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .course-action-btn:hover {
+            background-color: #1e7e34;
+            transform: translateY(-1px);
+        }
+
+        /* Assignments specific styles */
+        .assignments-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f0f7ff, #e0e9f5);
+            padding: 15px;
+            border-radius: 10px;
+            flex: 1;
+            text-align: center;
+            border-left: 4px solid #007bff;
+        }
+
+        .stat-card h4 {
+            color: #007bff;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .stat-card p {
+            font-size: 24px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        /* Assignment Submission Styles */
+        .submission-item {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .submission-info h5 {
+            color: #495057;
+            margin-bottom: 5px;
+        }
+
+        .submission-info p {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .grade-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .grade-a { background-color: #d4edda; color: #155724; }
+        .grade-b { background-color: #d1ecf1; color: #0c5460; }
+        .grade-c { background-color: #fff3cd; color: #856404; }
+        .grade-d { background-color: #f8d7da; color: #721c24; }
+
+        /* TEST VIEW STYLES */
+        #test-view h3 {
+            color: #007bff;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            font-size: 26px;
+            font-weight: 600;
+        }
+        
+        /* Loading Indicator for AI */
+        .loading-indicator {
+            text-align: center;
+            padding: 30px;
+            font-size: 18px;
+            color: #ffc107;
+            font-weight: 600;
+            display: none;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .question-item {
+            background-color: #f7f9fc;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 6px solid #007bff;
+            transition: box-shadow 0.3s;
+        }
+        .question-item:hover {
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.1);
+        }
+        .question-item p {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #34495e;
+            font-size: 17px;
+        }
+        .question-item label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+        .question-item label:hover {
+            background-color: #e6f3ff;
+        }
+        .test-submit-btn {
+            background-color: #dc3545; 
+            margin-top: 30px;
+            font-size: 18px;
+            padding: 14px;
+        }
+        .test-submit-btn:hover {
+            background-color: #c82333;
+        }
+        
+        /* RESULTS VIEW STYLES */
+        #results-view h1 {
+            color: #007bff !important;
+            font-size: 38px !important;
+            font-weight: 700 !important;
+            margin-bottom: 20px !important;
+        }
+        .result-summary {
+            background-color: #f0fff0; 
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            border: 2px solid #28a745;
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.15);
+        }
+        .result-summary h3 {
+            color: #28a745;
+            font-size: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .score {
+            font-size: 70px;
+            font-weight: 900;
+            color: #007bff;
+            margin: 15px 0;
+            line-height: 1;
+        }
+        .score span {
+            display: inline-block;
+            min-width: 50px;
+        }
+        .review-btn {
+            background-color: #007bff;
+            width: auto;
+            padding: 12px 30px;
+            margin-top: 25px;
+            font-size: 16px;
+        }
+
+        /* ATTENDANCE VIEW STYLES */
+        #attendance-view h1 {
+            color: #007bff !important;
+            font-size: 38px !important;
+            font-weight: 700 !important;
+            margin-bottom: 20px !important;
+        }
+        
+        .attendance-summary {
+            background-color: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.1);
+        }
+        
+        .attendance-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+            text-align: center;
+            margin: 0 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        
+        /* Graphical Attendance Styles */
+        .attendance-graph {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .attendance-chart {
+            display: flex;
+            align-items: flex-end;
+            height: 200px;
+            margin: 20px 0;
+            padding: 10px;
+            border-bottom: 2px solid #e0e6ed;
+            border-left: 2px solid #e0e6ed;
+        }
+        
+        .chart-bar {
+            flex: 1;
+            margin: 0 5px;
+            background: linear-gradient(to top, #007bff, #764ba2);
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .chart-bar:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+        
+        .chart-label {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #5a6a7c;
+        }
+        
+        .attendance-percentage {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .percentage-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(#28a745 0% 85%, #e9ecef 85% 100%);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .percentage-circle::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .percentage-value {
+            position: relative;
+            font-size: 32px;
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .percentage-text {
+            text-align: center;
+            font-size: 18px;
+            color: #5a6a7c;
+        }
+
+        /* Materials Styles */
+        .material-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .material-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .material-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            color: #007bff;
+        }
+
+        .material-details h5 {
+            color: #495057;
+            margin-bottom: 3px;
+        }
+
+        .material-details p {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        /* Profile View Styles */
+        #profile-view h1 {
+            color: #007bff !important;
+            font-size: 38px !important;
+            font-weight: 700 !important;
+            margin-bottom: 20px !important;
+        }
+        
+        .profile-details {
+            background-color: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.1);
+        }
+        
+        .profile-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .info-item h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .info-item p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        /* Teacher Actions Section */
+        .teacher-actions-section {
+            background-color: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.1);
+        }
+        
+        .teacher-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .teacher-action-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .teacher-action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .teacher-action-icon {
+            font-size: 40px;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        
+        .teacher-action-card h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .teacher-action-card p {
+            color: #5a6a7c;
+            font-size: 14px;
+        }
+
+        /* Materials Section in Profile */
+        .materials-section {
+            background-color: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.1);
+        }
+        
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .material-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .material-icon {
+            font-size: 40px;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        
+        .material-card h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .material-card p {
+            color: #5a6a7c;
+            font-size: 14px;
+        }
+
+        /* Courses View Styles */
+        #courses-view h1 {
+            color: #007bff !important;
+            font-size: 38px !important;
+            font-weight: 700 !important;
+            margin-bottom: 20px !important;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .course-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .course-icon {
+            font-size: 40px;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        
+        .course-card h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .course-card p {
+            color: #5a6a7c;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* Assignments View Styles */
+        #assignments-view h1 {
+            color: #007bff !important;
+            font-size: 38px !important;
+            font-weight: 700 !important;
+            margin-bottom: 20px !important;
+        }
+        
+        .assignments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .assignment-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .assignment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .assignment-icon {
+            font-size: 40px;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        
+        .assignment-card h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .assignment-card p {
+            color: #5a6a7c;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* Grading View Styles */
+        #grading-view h1 {
+            color: #007bff !important;
+            font-size: 38px !important;
+            font-weight: 700 !important;
+            margin-bottom: 20px !important;
+        }
+        
+        .grading-summary {
+            background-color: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.1);
+        }
+        
+        .grading-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .grading-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .grade-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .grade-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .grade-icon {
+            font-size: 40px;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        
+        .grade-card h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .grade-card p {
+            color: #5a6a7c;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* Materials View Styles */
+        #materials-view h1 {
+            color: #007bff !important;
+            font-size: 38px !important;
+            font-weight: 700 !important;
+            margin-bottom: 20px !important;
+        }
+        
+        .materials-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .material-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .material-icon {
+            font-size: 40px;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        
+        .material-card h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .material-card p {
+            color: #5a6a7c;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* Assessments View Styles */
+        #assessments-view h1 {
+            color: #007bff !important;
+            font-size: 38px !important;
+            font-weight: 700 !important;
+            margin-bottom: 20px !important;
+        }
+        
+        .assessments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .assessment-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .assessment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .assessment-icon {
+            font-size: 40px;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        
+        .assessment-card h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .assessment-card p {
+            color: #5a6a7c;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* PYPs View Styles */
+        #pyps-view h1 {
+            color: #007bff !important;
+            font-size: 38px !important;
+            font-weight: 700 !important;
+            margin-bottom: 20px !important;
+        }
+        
+        .pyps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .pyp-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .pyp-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .pyp-icon {
+            font-size: 40px;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        
+        .pyp-card h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .pyp-card p {
+            color: #5a6a7c;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* Modal Specific Styles */
+        #mock-test-modal, #create-course-modal, #create-assignment-modal, #submission-modal, #grade-modal, #forum-modal, #materials-modal, #submissions-modal, #post-attendance-modal, #create-assessment-modal, #enrollments-modal, #upload-pyp-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            display: none; 
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #mock-test-modal > div, #create-course-modal > div, #create-assignment-modal > div, #submission-modal > div, #grade-modal > div, #forum-modal > div, #materials-modal > div, #submissions-modal > div, #post-attendance-modal > div, #create-assessment-modal > div, #enrollments-modal > div, #upload-pyp-modal > div {
+            background-color: white;
+            padding: 35px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: modalDrop 0.3s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalDrop {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        #mock-test-modal .input-group select {
+            appearance: auto;
+            -webkit-appearance: auto;
+        }
+        
+        #mock-test-modal .auth-button {
+            width: 48%; 
+            display: inline-block;
+        }
+
+        /* Submissions Modal Styles */
+        #submissions-modal > div {
+            max-width: 800px;
+        }
+
+        .submission-card {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .submission-card-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .submission-card-student {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .submission-card-date {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .submission-card-content {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .submission-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .grade-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .grade-btn:hover {
+            background-color: #1e7e34;
+        }
+
+        .view-btn {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .view-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Sidebar Course and Assignment Styles */
+        .sidebar-section {
+            margin-bottom: 20px;
+        }
+
+        .sidebar-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #34495e;
+            padding: 15px 25px;
+            border-bottom: 1px solid #e0e6ed;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-section-content {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .sidebar-course-item, .sidebar-assignment-item {
+            padding: 12px 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-course-item:hover, .sidebar-assignment-item:hover {
+            background-color: #e6f3ff;
+            border-left-color: #007bff;
+        }
+
+        .sidebar-course-item.active, .sidebar-assignment-item.active {
+            background-color: #e6f3ff;
+            border-left-color: #007bff;
+            font-weight: 600;
+        }
+
+        .sidebar-course-title, .sidebar-assignment-title {
+            font-weight: 500;
+            color: #34495e;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-course-details, .sidebar-assignment-details {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        .sidebar-assignment-status {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-submitted {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-graded {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        /* Create Assignment Button */
+        .create-assignment-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 15px;
+        }
+
+        .create-assignment-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        /* Post Attendance Button */
+        .post-attendance-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 15px;
+        }
+
+        .post-attendance-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        /* Enrollments Modal */
+        #enrollments-modal > div {
+            max-width: 800px;
+        }
+
+        .enrollment-item {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .enrollment-info h5 {
+            color: #495057;
+            margin-bottom: 5px;
+        }
+
+        .enrollment-info p {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        /* New styles for assessment management */
+        .no-submissions {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="content-wrapper">
+        
+        <div id="auth-view" class="auth-container">
+            <form id="login-form" class="auth-form active">
+                <h2>Login</h2>
+                <div class="input-group">
+                    <label for="login-username">Username/Email</label>
+                    <input type="text" id="login-username" name="username" required>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <button type="submit" class="auth-button">Log In</button>
+                
+                <div class="social-login">
+                    <div class="social-btn google">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <div class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="social-btn twitter">
+                        <i class="fab fa-twitter"></i>
+                    </div>
+                </div>
+                
+                <p class="switch-link">
+                    Don't have an account? <a onclick="switchForm('signup')">Sign Up</a>
+                </p>
+            </form>
+
+            <form id="signup-form" class="auth-form">
+                <h2>Sign Up</h2>
+                
+                <!-- Profile Picture Upload -->
+                <div class="profile-picture-container">
+                    <div class="profile-picture-preview" id="profile-picture-preview">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <input type="file" id="profile-picture-upload" class="profile-picture-upload" accept="image/*">
+                    <label for="profile-picture-upload" class="profile-picture-label">
+                        <i class="fas fa-upload"></i> Upload Profile Picture
+                    </label>
+                </div>
+                
+                <div class="input-group">
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" name="username" required>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="input-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" name="email" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="input-group">
+                    <label for="signup-role">Role</label>
+                    <select id="signup-role" name="role" required>
+                        <option value="" disabled selected>Select your role</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                    </select>
+                    <i class="fas fa-user-tag"></i>
+                </div>
+                <div class="input-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" name="password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                <button type="submit" class="auth-button">Create Account</button>
+                
+                <div class="social-login">
+                    <div class="social-btn google">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <div class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="social-btn twitter">
+                        <i class="fab fa-twitter"></i>
+                    </div>
+                </div>
+                
+                <p class="switch-link">
+                    Already have an account? <a onclick="switchForm('login')">Log In</a>
+                </p>
+            </form>
+        </div>
+
+        <div id="app-container" class="main-container" style="display: none;">
+            <div class="dashboard-header">
+                <div class="logo">EduHub LMS</div>
+                <div class="nav-links">
+                    <!-- Navigation links removed from top -->
+                </div>
+                <div class="user-info">
+                    <span id="display-name">User Name</span>
+                    <span id="display-role" class="role-tag">Role</span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div class="dashboard-layout">
+                <!-- Left Sidebar -->
+                <div class="sidebar">
+                    <div class="profile-section">
+                        <div class="profile-pic" id="profile-pic">
+                            <i class="fas fa-user" id="profile-icon"></i>
+                        </div>
+                        <div class="profile-name" id="sidebar-name">User Name</div>
+                        <div class="profile-role" id="sidebar-role">Student</div>
+                    </div>
+                    <div class="sidebar-nav">
+                        <a href="#" class="nav-item active" onclick="showProfileView()">
+                            <i class="fas fa-user"></i> Profile
+                        </a>
+                        
+                        <!-- Courses Navigation - For Both Students and Teachers -->
+                        <a href="#" class="nav-item" onclick="showCoursesView()">
+                            <i class="fas fa-book"></i> Courses
+                        </a>
+                        
+                        <!-- Assessments Navigation - For Both Students and Teachers -->
+                        <a href="#" class="nav-item" onclick="showAssessmentsView()">
+                            <i class="fas fa-tasks"></i> Assessments
+                        </a>
+                        
+                        <!-- PYPs Navigation - For Both Students and Teachers -->
+                        <a href="#" class="nav-item" onclick="showPYPsView()">
+                            <i class="fas fa-file-pdf"></i> PYPs
+                        </a>
+                        
+                        <!-- Student Navigation (only for students) -->
+                        <div id="student-navigation-section" style="display: none;">
+                            <a href="#" class="nav-item" onclick="showAssignmentsView()">
+                                <i class="fas fa-file-alt"></i> Assignments
+                            </a>
+                            <a href="#" class="nav-item" onclick="showAttendanceView()">
+                                <i class="fas fa-calendar-check"></i> Attendance
+                            </a>
+                            <a href="#" class="nav-item" onclick="showMockTestModal()">
+                                <i class="fas fa-robot"></i> AI Mock Test
+                            </a>
+                            <a href="#" class="nav-item" onclick="showMaterialsView()">
+                                <i class="fas fa-file-alt"></i> Materials
+                            </a>
+                            <a href="#" class="nav-item" onclick="showGradingView()">
+                                <i class="fas fa-chart-line"></i> Grading System
+                            </a>
+                        </div>
+                        
+                        <!-- Teacher Actions (only for teachers) -->
+                        <div id="teacher-actions-section" style="display: none;">
+                            <a href="#" class="nav-item" onclick="showCreateCourseModal()">
+                                <i class="fas fa-plus"></i> Create Course
+                            </a>
+                            <a href="#" class="nav-item" onclick="showCreateAssignmentModal()">
+                                <i class="fas fa-plus"></i> Create Assignment
+                            </a>
+                            <a href="#" class="nav-item" onclick="showPostAttendanceModal()">
+                                <i class="fas fa-calendar-plus"></i> Post Attendance
+                            </a>
+                            <a href="#" class="nav-item" onclick="showMaterialsView()">
+                                <i class="fas fa-file-alt"></i> Materials
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="content-area">
+                    <!-- Profile View -->
+                    <div id="profile-view" class="dashboard-container active">
+                        <h1 style="color: #1877f2; text-align: center;">My Profile</h1>
+                        
+                        <div class="profile-details">
+                            <div class="profile-info">
+                                <div class="info-item">
+                                    <h4>Full Name</h4>
+                                    <p id="profile-fullname">User Name</p>
+                                </div>
+                                <div class="info-item">
+                                    <h4>Email</h4>
+                                    <p id="profile-email">user@example.com</p>
+                                </div>
+                                <div class="info-item">
+                                    <h4>Role</h4>
+                                    <p id="profile-role-display">Student</p>
+                                </div>
+                                <div class="info-item">
+                                    <h4>Member Since</h4>
+                                    <p id="profile-join-date">January 2023</p>
+                                </div>
+                                <!-- Removed Courses Enrolled and Completed Assignments for teachers -->
+                            </div>
+                        </div>
+                        
+                        <!-- Teacher Actions Section - Only for Teachers -->
+                        <div id="teacher-actions-view" class="teacher-actions-section" style="display: none;">
+                            <h2 style="color: #007bff; margin-bottom: 20px;">Teacher Actions</h2>
+                            <div class="teacher-actions-grid">
+                                <div class="teacher-action-card" onclick="showCreateCourseModal()">
+                                    <div class="teacher-action-icon">
+                                        <i class="fas fa-book"></i>
+                                    </div>
+                                    <h4>Create Course</h4>
+                                    <p>Create new courses for students</p>
+                                </div>
+                                <div class="teacher-action-card" onclick="showCreateAssignmentModal()">
+                                    <div class="teacher-action-icon">
+                                        <i class="fas fa-plus"></i>
+                                    </div>
+                                    <h4>Create Assignment</h4>
+                                    <p>Create new assignments for your students</p>
+                                </div>
+                                <div class="teacher-action-card" onclick="showPostAttendanceModal()">
+                                    <div class="teacher-action-icon">
+                                        <i class="fas fa-calendar-plus"></i>
+                                    </div>
+                                    <h4>Post Attendance</h4>
+                                    <p>Mark student attendance for classes</p>
+                                </div>
+                                <div class="teacher-action-card" onclick="showMaterialsView()">
+                                    <div class="teacher-action-icon">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <h4>Manage Materials</h4>
+                                    <p>Upload and manage course materials</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Courses View -->
+                    <div id="courses-view" class="dashboard-container">
+                        <h1 style="color: #1877f2; text-align: center;">My Courses</h1>
+                        
+                        <!-- Student View -->
+                        <div id="student-courses-section" style="display: none;">
+                            <div class="course-tabs">
+                                <span class="active-tab" onclick="switchCourseTab('available')">Available Courses</span>
+                                <span onclick="switchCourseTab('enrolled')">My Enrolled Courses</span>
+                            </div>
+                            
+                            <div id="available-courses" class="course-list active-course-list">
+                                <!-- Available courses will be populated here -->
+                            </div>
+                            
+                            <div id="enrolled-courses" class="course-list">
+                                <!-- Enrolled courses will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Teacher View -->
+                        <div id="teacher-courses-section" style="display: none;">
+                            <div class="welcome-section">
+                                <h1>My Courses</h1>
+                                <p>Manage your courses and view enrolled students</p>
+                                <div class="action-buttons">
+                                    <button class="auth-button" onclick="showCreateCourseModal()" style="width: auto; padding: 12px 25px;">
+                                        <i class="fas fa-plus"></i> Create New Course
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="teacher-courses-list">
+                                <!-- Teacher's courses will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assessments View -->
+                    <div id="assessments-view" class="dashboard-container">
+                        <h1 style="color: #1877f2; text-align: center;">Assessments</h1>
+                        
+                        <!-- Student View -->
+                        <div id="student-assessments-section" style="display: none;">
+                            <div class="assignments-stats">
+                                <div class="stat-card">
+                                    <h4>Total Assessments</h4>
+                                    <p id="total-assessments">0</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Submitted</h4>
+                                    <p id="submitted-assessments">0</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Pending</h4>
+                                    <p id="pending-assessments">0</p>
+                                </div>
+                            </div>
+                            
+                            <div id="student-assessments-list" class="assessments-grid">
+                                <!-- Student assessments will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Teacher View -->
+                        <div id="teacher-assessments-section" style="display: none;">
+                            <div class="welcome-section">
+                                <h1>Course Assessments</h1>
+                                <p>Manage assignments and view submissions</p>
+                                <div class="action-buttons">
+                                    <button class="auth-button" onclick="showCreateAssignmentModal()" style="width: auto; padding: 12px 25px;">
+                                        <i class="fas fa-plus"></i> Create New Assignment
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="teacher-assessments-list" class="assessments-grid">
+                                <!-- Teacher assessments will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PYPs View -->
+                    <div id="pyps-view" class="dashboard-container">
+                        <h1 style="color: #1877f2; text-align: center;">Previous Year Papers (PYPs)</h1>
+                        
+                        <!-- Student View -->
+                        <div id="student-pyps-section" style="display: none;">
+                            <div class="welcome-section">
+                                <h1>Previous Year Papers</h1>
+                                <p>Access previous year question papers for practice</p>
+                            </div>
+                            
+                            <div id="student-pyps-list" class="pyps-grid">
+                                <!-- Student PYPs will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Teacher View -->
+                        <div id="teacher-pyps-section" style="display: none;">
+                            <div class="welcome-section">
+                                <h1>Previous Year Papers Management</h1>
+                                <p>Upload and manage previous year question papers</p>
+                                <div class="action-buttons">
+                                    <button class="auth-button" onclick="showUploadPYPModal()" style="width: auto; padding: 12px 25px;">
+                                        <i class="fas fa-plus"></i> Upload New PYP
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="teacher-pyps-list" class="pyps-grid">
+                                <!-- Teacher PYPs will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assignments View -->
+                    <div id="assignments-view" class="dashboard-container">
+                        <h1 style="color: #1877f2; text-align: center;">My Assignments</h1>
+                        
+                        <div class="assignments-stats">
+                            <div class="stat-card">
+                                <h4>Total Assignments</h4>
+                                <p>8</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Submitted</h4>
+                                <p>5</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Pending</h4>
+                                <p>3</p>
+                            </div>
+                        </div>
+                        
+                        <div class="assignments-grid">
+                            <div class="assignment-card" onclick="submitAssignment('1')">
+                                <div class="assignment-icon">
+                                    <i class="fas fa-file-code"></i>
+                                </div>
+                                <h4>HTML Basics Project</h4>
+                                <p>Due: Dec 15, 2023</p>
+                                <div class="sidebar-assignment-status status-submitted">Submitted</div>
+                            </div>
+                            <div class="assignment-card" onclick="submitAssignment('2')">
+                                <div class="assignment-icon">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <h4>CSS Layout Assignment</h4>
+                                <p>Due: Dec 20, 2023</p>
+                                <div class="sidebar-assignment-status status-pending">Not Submitted</div>
+                            </div>
+                            <div class="assignment-card" onclick="submitAssignment('3')">
+                                <div class="assignment-icon">
+                                    <i class="fas fa-calculator"></i>
+                                </div>
+                                <h4>JavaScript Calculator</h4>
+                                <p>Due: Jan 5, 2024</p>
+                                <div class="sidebar-assignment-status status-graded">Graded: 92%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grading View -->
+                    <div id="grading-view" class="dashboard-container">
+                        <h1 style="color: #1877f2; text-align: center;">Grading System</h1>
+                        
+                        <div class="grading-summary">
+                            <div class="grading-stats">
+                                <div class="stat-card">
+                                    <h4>Overall GPA</h4>
+                                    <p>3.75</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Completed Courses</h4>
+                                    <p>5</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Current Semester</h4>
+                                    <p>Fall 2023</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grading-grid">
+                            <div class="grade-card">
+                                <div class="grade-icon">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <h4>Web Development</h4>
+                                <p>Grade: A-</p>
+                                <p>Score: 89%</p>
+                            </div>
+                            <div class="grade-card">
+                                <div class="grade-icon">
+                                    <i class="fas fa-sitemap"></i>
+                                </div>
+                                <h4>Data Structures</h4>
+                                <p>Grade: B+</p>
+                                <p>Score: 87%</p>
+                            </div>
+                            <div class="grade-card">
+                                <div class="grade-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <h4>Database Systems</h4>
+                                <p>Grade: A</p>
+                                <p>Score: 94%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Materials View -->
+                    <div id="materials-view" class="dashboard-container">
+                        <h1 style="color: #1877f2; text-align: center;">Course Materials</h1>
+                        
+                        <div class="materials-list">
+                            <div class="material-card" onclick="downloadMaterial('1')">
+                                <div class="material-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <h4>HTML Basics Slides</h4>
+                                <p>Uploaded: Dec 1, 2023</p>
+                                <div class="course-action-btn">Download</div>
+                            </div>
+                            <div class="material-card" onclick="downloadMaterial('2')">
+                                <div class="material-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <h4>CSS Grid Tutorial</h4>
+                                <p>Uploaded: Dec 5, 2023</p>
+                                <div class="course-action-btn">Download</div>
+                            </div>
+                            <div class="material-card" onclick="downloadMaterial('3')">
+                                <div class="material-icon">
+                                    <i class="fas fa-file-video"></i>
+                                </div>
+                                <h4>JavaScript Fundamentals Video</h4>
+                                <p>Uploaded: Dec 10, 2023</p>
+                                <div class="course-action-btn">Watch</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="dashboard-view" class="dashboard-container">
+                        <div class="welcome-section">
+                            <h1 id="welcome-message">Welcome back!</h1>
+                            <p>Manage your courses and students</p>
+                        </div>
+
+                        <div id="course-details" class="course-details">
+                            <!-- Course details will be shown here when a course is selected -->
+                        </div>
+
+                        <div id="assignment-details" class="assignment-details">
+                            <!-- Assignment details will be shown here when an assignment is selected -->
+                        </div>
+                    </div>
+
+                    <div id="test-view" class="dashboard-container">
+                        <h3 id="test-title">Mock Test: <span id="test-topic-display"></span></h3>
+                        
+                        <div class="loading-indicator"></div> 
+                        <form id="mock-test-quiz-form" style="display: none;">
+                            <div id="questions-container"></div>
+                            <button type="submit" class="auth-button test-submit-btn">Submit Test & Get Marks</button>
+                        </form>
+                    </div>
+
+                    <div id="results-view" class="dashboard-container">
+                        <h1 style="color: #1877f2; text-align: center;">Mock Test Results</h1>
+                        <div class="result-summary">
+                            <p style="font-size: 20px;">Congratulations on completing the test on <span id="result-topic-display" style="font-weight: bold;">Topic</span>!</p>
+                            <h3>Your Score:</h3>
+                            <div class="score"><span id="score-numerator">0</span> / <span id="score-denominator">0</span></div>
+                            <p id="feedback-message" style="font-size: 18px;"></p>
+                            <button class="auth-button review-btn" onclick="showProfileView()">Go to Profile</button>
+                        </div>
+                    </div>
+
+                    <div id="attendance-view" class="dashboard-container">
+                        <h1 style="color: #1877f2; text-align: center;">Attendance Management</h1>
+                        
+                        <div class="attendance-summary">
+                            <div class="attendance-stats">
+                                <div class="stat-card">
+                                    <h4>Total Classes</h4>
+                                    <p>40</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Present</h4>
+                                    <p>34</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Attendance %</h4>
+                                    <p>85%</p>
+                                </div>
+                            </div>
+                            
+                            <div class="attendance-graph">
+                                <h4 style="margin-bottom: 15px; color: #007bff;">Monthly Attendance</h4>
+                                <div class="attendance-chart">
+                                    <div class="chart-bar" style="height: 80%;"></div>
+                                    <div class="chart-bar" style="height: 90%;"></div>
+                                    <div class="chart-bar" style="height: 75%;"></div>
+                                    <div class="chart-bar" style="height: 95%;"></div>
+                                </div>
+                                <div class="chart-label">
+                                    <span>Sep</span>
+                                    <span>Oct</span>
+                                    <span>Nov</span>
+                                    <span>Dec</span>
+                                </div>
+                            </div>
+                            
+                            <div class="attendance-percentage">
+                                <div class="percentage-circle">
+                                    <div class="percentage-value">85%</div>
+                                </div>
+                                <div class="percentage-text">Overall Attendance Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mock Test Modal -->
+    <div id="mock-test-modal">
+        <div>
+            <h3 style="margin-bottom: 20px; color: #007bff;">Setup Your AI Mock Test</h3>
+            <form id="mock-test-form">
+                <div class="input-group">
+                    <label for="test-topic">Select Topic / Subject:</label>
+                    <input type="text" id="test-topic" name="topic" placeholder="e.g., HTML Forms, Algebra, Indian History" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="num-questions">Number of Questions:</label>
+                    <select id="num-questions" name="questions" required>
+                        <option value="5">5 Questions</option>
+                        <option value="10" selected>10 Questions</option>
+                        <option value="15">15 Questions</option>
+                        <option value="20">20 Questions</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="auth-button" style="background-color: #28a745; margin-top: 15px; margin-right: 4%;">Generate Test</button>
+                <button type="button" onclick="closeMockTestModal()" class="auth-button" style="background-color: #6c757d; margin-top: 10px; width: 48%;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Course Modal -->
+    <div id="create-course-modal">
+        <div>
+            <h3 style="margin-bottom: 20px; color: #007bff;">Create New Course</h3>
+            <form id="create-course-form">
+                <div class="input-group">
+                    <label for="course-title">Course Title:</label>
+                    <input type="text" id="course-title" name="title" placeholder="e.g., Web Development Fundamentals" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="course-description">Description:</label>
+                    <textarea id="course-description" name="description" placeholder="Course description and objectives" rows="3" required></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="course-duration">Duration (weeks):</label>
+                    <input type="number" id="course-duration" name="duration" min="1" max="52" value="12" required>
+                </div>
+                
+                <button type="submit" class="auth-button" style="background-color: #007bff; margin-top: 15px; margin-right: 4%;">Create Course</button>
+                <button type="button" onclick="closeCreateCourseModal()" class="auth-button" style="background-color: #6c757d; margin-top: 10px; width: 48%;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Assignment Modal -->
+    <div id="create-assignment-modal">
+        <div>
+            <h3 style="margin-bottom: 20px; color: #007bff;">Create New Assignment</h3>
+            <form id="create-assignment-form">
+                <div class="input-group">
+                    <label for="assignment-title">Assignment Title:</label>
+                    <input type="text" id="assignment-title" name="title" placeholder="e.g., HTML Basics Project" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="assignment-course">Select Course:</label>
+                    <select id="assignment-course" name="course" required>
+                        <option value="" disabled selected>Select a course</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="assignment-description">Description:</label>
+                    <textarea id="assignment-description" name="description" placeholder="Assignment instructions and requirements" rows="3" required></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="assignment-due-date">Due Date:</label>
+                    <input type="date" id="assignment-due-date" name="dueDate" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="assignment-max-grade">Maximum Grade:</label>
+                    <input type="number" id="assignment-max-grade" name="maxGrade" min="1" max="100" value="100" required>
+                </div>
+                
+                <button type="submit" class="auth-button" style="background-color: #007bff; margin-top: 15px; margin-right: 4%;">Create Assignment</button>
+                <button type="button" onclick="closeCreateAssignmentModal()" class="auth-button" style="background-color: #6c757d; margin-top: 10px; width: 48%;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Submission Modal -->
+    <div id="submission-modal">
+        <div>
+            <h3 style="margin-bottom: 20px; color: #007bff;">Submit Assignment</h3>
+            <form id="submission-form">
+                <div class="input-group">
+                    <label for="submission-text">Your Submission:</label>
+                    <textarea id="submission-text" name="submission" placeholder="Write your assignment submission here..." rows="6" required></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="submission-file">Upload File (Optional):</label>
+                    <input type="file" id="submission-file" name="file">
+                </div>
+                
+                <button type="submit" class="auth-button" style="background-color: #28a745; margin-top: 15px; margin-right: 4%;">Submit Assignment</button>
+                <button type="button" onclick="closeSubmissionModal()" class="auth-button" style="background-color: #6c757d; margin-top: 10px; width: 48%;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Grade Modal -->
+    <div id="grade-modal">
+        <div>
+            <h3 style="margin-bottom: 20px; color: #007bff;">Grade Submission</h3>
+            <div id="grade-submission-details" style="margin-bottom: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 8px;">
+                <!-- Submission details will be populated here -->
+            </div>
+            <form id="grade-form">
+                <div class="input-group">
+                    <label for="grade-score">Grade (0-100):</label>
+                    <input type="number" id="grade-score" name="score" min="0" max="100" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="grade-feedback">Feedback:</label>
+                    <textarea id="grade-feedback" name="feedback" placeholder="Provide feedback to the student..." rows="4" required></textarea>
+                </div>
+                
+                <button type="submit" class="auth-button" style="background-color: #007bff; margin-top: 15px; margin-right: 4%;">Submit Grade</button>
+                <button type="button" onclick="closeGradeModal()" class="auth-button" style="background-color: #6c757d; margin-top: 10px; width: 48%;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Submissions Modal (for teachers to view all submissions) -->
+    <div id="submissions-modal">
+        <div style="max-width: 800px;">
+            <h3 style="margin-bottom: 20px; color: #007bff;">Student Submissions</h3>
+            <div id="submissions-list" style="max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+                <!-- Submissions will be populated here -->
+            </div>
+            <button type="button" onclick="closeSubmissionsModal()" class="auth-button" style="background-color: #6c757d; margin-top: 10px; width: 100%;">Close</button>
+        </div>
+    </div>
+
+    <!-- Materials Modal -->
+    <div id="materials-modal">
+        <div style="max-width: 700px;">
+            <h3 style="margin-bottom: 20px; color: #007bff;">Course Materials</h3>
+            <div id="materials-list" style="max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+                <!-- Materials will be populated here -->
+            </div>
+            <div id="upload-material-section" style="display: none;">
+                <h4 style="margin-bottom: 15px; color: #495057;">Upload New Material</h4>
+                <form id="upload-material-form">
+                    <div class="input-group">
+                        <label for="material-title">Material Title:</label>
+                        <input type="text" id="material-title" name="title" placeholder="e.g., Lecture Slides Week 1" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="material-file">Select File:</label>
+                        <input type="file" id="material-file" name="file" required>
+                    </div>
+                    
+                    <button type="submit" class="auth-button" style="background-color: #007bff; margin-top: 15px; margin-right: 4%;">Upload Material</button>
+                </form>
+            </div>
+            <button type="button" onclick="closeMaterialsModal()" class="auth-button" style="background-color: #6c757d; margin-top: 10px; width: 100%;">Close</button>
+        </div>
+    </div>
+
+    <!-- Post Attendance Modal -->
+    <div id="post-attendance-modal">
+        <div>
+            <h3 style="margin-bottom: 20px; color: #007bff;">Post Attendance</h3>
+            <form id="post-attendance-form">
+                <div class="input-group">
+                    <label for="attendance-date">Date:</label>
+                    <input type="date" id="attendance-date" name="date" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="attendance-course">Select Course:</label>
+                    <select id="attendance-course" name="course" required>
+                        <option value="" disabled selected>Select a course</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="attendance-status">Attendance Status:</label>
+                    <select id="attendance-status" name="status" required>
+                        <option value="present">Present</option>
+                        <option value="absent">Absent</option>
+                        <option value="holiday">Holiday</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="auth-button" style="background-color: #007bff; margin-top: 15px; margin-right: 4%;">Post Attendance</button>
+                <button type="button" onclick="closePostAttendanceModal()" class="auth-button" style="background-color: #6c757d; margin-top: 10px; width: 48%;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Enrollments Modal -->
+    <div id="enrollments-modal">
+        <div style="max-width: 800px;">
+            <h3 style="margin-bottom: 20px; color: #007bff;">Course Enrollments</h3>
+            <div id="enrollments-list" style="max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+                <!-- Enrollments will be populated here -->
+            </div>
+            <button type="button" onclick="closeEnrollmentsModal()" class="auth-button" style="background-color: #6c757d; margin-top: 10px; width: 100%;">Close</button>
+        </div>
+    </div>
+
+    <!-- Upload PYP Modal -->
+    <div id="upload-pyp-modal">
+        <div>
+            <h3 style="margin-bottom: 20px; color: #007bff;">Upload Previous Year Paper</h3>
+            <form id="upload-pyp-form">
+                <div class="input-group">
+                    <label for="pyp-title">Paper Title:</label>
+                    <input type="text" id="pyp-title" name="title" placeholder="e.g., Computer Science 2022 Final Exam" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="pyp-course">Select Course:</label>
+                    <select id="pyp-course" name="course" required>
+                        <option value="" disabled selected>Select a course</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="pyp-year">Year:</label>
+                    <input type="number" id="pyp-year" name="year" min="2000" max="2030" value="2023" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="pyp-file">Select File:</label>
+                    <input type="file" id="pyp-file" name="file" required>
+                </div>
+                
+                <button type="submit" class="auth-button" style="background-color: #007bff; margin-top: 15px; margin-right: 4%;">Upload PYP</button>
+                <button type="button" onclick="closeUploadPYPModal()" class="auth-button" style="background-color: #6c757d; margin-top: 10px; width: 48%;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- Global Variables and Constants ---
+        const API_BASE_URL = 'http://localhost:3000/api';
+
+        const authView = document.getElementById('auth-view');
+        const appContainer = document.getElementById('app-container');
+        const dashboardView = document.getElementById('dashboard-view');
+        const testView = document.getElementById('test-view');
+        const resultsView = document.getElementById('results-view');
+        const attendanceView = document.getElementById('attendance-view');
+        const profileView = document.getElementById('profile-view');
+        const coursesView = document.getElementById('courses-view');
+        const assignmentsView = document.getElementById('assignments-view');
+        const gradingView = document.getElementById('grading-view');
+        const materialsView = document.getElementById('materials-view');
+        const assessmentsView = document.getElementById('assessments-view');
+        const pypsView = document.getElementById('pyps-view');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+
+        // Mock Test Elements
+        const mockTestModal = document.getElementById('mock-test-modal');
+        const mockTestForm = document.getElementById('mock-test-form');
+        const quizForm = document.getElementById('mock-test-quiz-form');
+        const questionsContainer = document.getElementById('questions-container');
+        const loadingIndicator = document.querySelector('.loading-indicator');
+        loadingIndicator.textContent = '🤖 Generating questions with AI... Please wait.';
+
+        // Course Elements
+        const createCourseModal = document.getElementById('create-course-modal');
+        const createCourseForm = document.getElementById('create-course-form');
+
+        // Assignment Elements
+        const createAssignmentModal = document.getElementById('create-assignment-modal');
+        const createAssignmentForm = document.getElementById('create-assignment-form');
+        const submissionModal = document.getElementById('submission-modal');
+        const submissionForm = document.getElementById('submission-form');
+        const gradeModal = document.getElementById('grade-modal');
+        const gradeForm = document.getElementById('grade-form');
+        const submissionsModal = document.getElementById('submissions-modal');
+
+        // Materials Elements
+        const materialsModal = document.getElementById('materials-modal');
+        const uploadMaterialForm = document.getElementById('upload-material-form');
+        const materialsSection = document.getElementById('materials-section');
+
+        // Attendance Elements
+        const postAttendanceModal = document.getElementById('post-attendance-modal');
+        const postAttendanceForm = document.getElementById('post-attendance-form');
+
+        // Enrollment Elements
+        const enrollmentsModal = document.getElementById('enrollments-modal');
+
+        // PYP Elements
+        const uploadPYPModal = document.getElementById('upload-pyp-modal');
+        const uploadPYPForm = document.getElementById('upload-pyp-form');
+
+        // Sidebar Elements
+        const sidebarCoursesList = document.getElementById('sidebar-courses-list');
+        const sidebarAssignmentsList = document.getElementById('sidebar-assignments-list');
+        const teacherActionsSection = document.getElementById('teacher-actions-section');
+        const studentNavigationSection = document.getElementById('student-navigation-section');
+
+        // Profile Picture Elements
+        const profilePictureUpload = document.getElementById('profile-picture-upload');
+        const profilePicturePreview = document.getElementById('profile-picture-preview');
+        const profilePic = document.getElementById('profile-pic');
+        const profileIcon = document.getElementById('profile-icon');
+
+        // Teacher Actions View
+        const teacherActionsView = document.getElementById('teacher-actions-view');
+
+        // Course View Elements
+        const studentCoursesSection = document.getElementById('student-courses-section');
+        const teacherCoursesSection = document.getElementById('teacher-courses-section');
+        const availableCoursesList = document.getElementById('available-courses');
+        const enrolledCoursesList = document.getElementById('enrolled-courses');
+        const teacherCoursesList = document.getElementById('teacher-courses-list');
+
+        // Assessment View Elements
+        const studentAssessmentsSection = document.getElementById('student-assessments-section');
+        const teacherAssessmentsSection = document.getElementById('teacher-assessments-section');
+        const studentAssessmentsList = document.getElementById('student-assessments-list');
+        const teacherAssessmentsList = document.getElementById('teacher-assessments-list');
+
+        // PYP View Elements
+        const studentPYPsSection = document.getElementById('student-pyps-section');
+        const teacherPYPsSection = document.getElementById('teacher-pyps-section');
+        const studentPYPsList = document.getElementById('student-pyps-list');
+        const teacherPYPsList = document.getElementById('teacher-pyps-list');
+
+        // Global state
+        let currentTest = [];
+        let currentTopic = '';
+        let currentLoggedInUser = {};
+        let currentAssignments = [];
+        let currentSubmissions = [];
+        let currentCourses = [];
+        let courseMaterials = [];
+        let allSubmissions = [];
+        let userProfilePicture = null;
+        let availableCourses = [];
+        let enrolledCourses = [];
+        let teacherCourses = [];
+        let allAssignments = [];
+        let currentAssessmentToSubmit = null;
+        let allPYPs = [];
+
+        // --- Utility Functions ---
+
+        function setAppView(viewId) {
+            const views = [profileView, dashboardView, testView, resultsView, attendanceView, coursesView, assignmentsView, gradingView, materialsView, assessmentsView, pypsView];
+            views.forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById(viewId).classList.add('active');
+            
+            // Update active nav item
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            if (viewId === 'profile-view') {
+                document.querySelector('.nav-item:nth-child(1)').classList.add('active');
+            } else if (viewId === 'courses-view') {
+                document.querySelector('.nav-item:nth-child(2)').classList.add('active');
+            } else if (viewId === 'assessments-view') {
+                document.querySelector('.nav-item:nth-child(3)').classList.add('active');
+            } else if (viewId === 'pyps-view') {
+                document.querySelector('.nav-item:nth-child(4)').classList.add('active');
+            }
+        }
+
+        function showProfileView() {
+            setAppView('profile-view');
+            updateProfileDetails();
+        }
+
+        function showCoursesView() {
+            setAppView('courses-view');
+            loadCoursesData();
+        }
+
+        function showAssessmentsView() {
+            setAppView('assessments-view');
+            loadAssessmentsData();
+        }
+
+        function showPYPsView() {
+            setAppView('pyps-view');
+            loadPYPsData();
+        }
+
+        function showAssignmentsView() {
+            setAppView('assignments-view');
+        }
+
+        function showGradingView() {
+            setAppView('grading-view');
+        }
+
+        function showMaterialsView() {
+            setAppView('materials-view');
+        }
+
+        function showDashboardView() {
+            setAppView('dashboard-view');
+        }
+
+        function showAttendanceView() {
+            setAppView('attendance-view');
+        }
+
+        function switchForm(formType) {
+            loginForm.classList.remove('active');
+            signupForm.classList.remove('active');
+            if (formType === 'signup') {
+                signupForm.classList.add('active');
+            } else {
+                loginForm.classList.add('active');
+            }
+        }
+
+        function handleFetchError(error, context) {
+            console.error(`Fetch Error in ${context}:`, error);
+            alert(`Error: Could not connect to server or process data for ${context}. Please ensure the backend server is running on ${API_BASE_URL} and try again.`);
+        }
+
+        // Update profile details
+        function updateProfileDetails() {
+            document.getElementById('profile-fullname').textContent = currentLoggedInUser.username || 'User Name';
+            document.getElementById('profile-email').textContent = currentLoggedInUser.email || 'user@example.com';
+            document.getElementById('profile-role-display').textContent = currentLoggedInUser.role ? currentLoggedInUser.role.charAt(0).toUpperCase() + currentLoggedInUser.role.slice(1) : 'Student';
+            
+            // Set some demo data
+            document.getElementById('profile-join-date').textContent = 'January 2023';
+            
+            // Remove course and assignment details for teachers
+            if (currentLoggedInUser.role === 'student') {
+                document.getElementById('profile-courses').textContent = '3';
+                document.getElementById('profile-completed').textContent = currentSubmissions ? currentSubmissions.filter(s => s.grade).length : '12';
+            }
+        }
+
+        // Profile Picture Handling
+        profilePictureUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Update preview in signup form
+                    profilePicturePreview.innerHTML = '';
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    profilePicturePreview.appendChild(img);
+                    
+                    // Store the image data for later use
+                    userProfilePicture = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Update profile picture in sidebar and profile view
+        function updateProfilePicture() {
+            if (userProfilePicture) {
+                // Update sidebar profile picture
+                profilePic.innerHTML = '';
+                const sidebarImg = document.createElement('img');
+                sidebarImg.src = userProfilePicture;
+                profilePic.appendChild(sidebarImg);
+            }
+        }
+
+        // --- CORE AUTHENTICATION LOGIC ---
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const usernameOrEmail = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: usernameOrEmail, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert(data.message);
+                    currentLoggedInUser = data.user;
+                    localStorage.setItem('currentLoggedInUser', JSON.stringify(data.user)); 
+                    showDashboard(data.user.username, data.user.role);
+                } else {
+                    alert(data.message || 'Login failed. Check your credentials.');
+                }
+            } catch (error) {
+                handleFetchError(error, 'Login');
+            }
+        });
+
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('signup-username').value;
+            const email = document.getElementById('signup-email').value;
+            const role = document.getElementById('signup-role').value;
+            const password = document.getElementById('signup-password').value;
+
+            const newUser = { 
+                username, 
+                email, 
+                role, 
+                password,
+                profilePicture: userProfilePicture // Include profile picture in user data
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/signup`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newUser)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert(data.message + ' You can now log in.');
+                    switchForm('login');
+                } else {
+                    alert(data.message || 'Signup failed.');
+                }
+            } catch (error) {
+                handleFetchError(error, 'Signup');
+            }
+        });
+
+        function showDashboard(username, role) {
+            const displayName = username.split(' ')[0] || "User";
+            
+            const welcomeMessage = document.getElementById('welcome-message');
+            
+            document.getElementById('display-name').textContent = username;
+            document.getElementById('display-role').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+            document.getElementById('sidebar-name').textContent = username;
+            document.getElementById('sidebar-role').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+            
+            // Set profile picture if available
+            if (currentLoggedInUser.profilePicture) {
+                userProfilePicture = currentLoggedInUser.profilePicture;
+                updateProfilePicture();
+            } else {
+                // Set profile initials
+                const initials = username.split(' ').map(n => n[0]).join('').toUpperCase();
+                profileIcon.textContent = initials;
+            }
+            
+            welcomeMessage.textContent = `Welcome back, ${displayName}!`;
+
+            if (role === 'teacher') {
+                teacherActionsSection.style.display = 'block';
+                teacherActionsView.style.display = 'block';
+                studentNavigationSection.style.display = 'none';
+                studentCoursesSection.style.display = 'none';
+                teacherCoursesSection.style.display = 'block';
+                studentAssessmentsSection.style.display = 'none';
+                teacherAssessmentsSection.style.display = 'block';
+                studentPYPsSection.style.display = 'none';
+                teacherPYPsSection.style.display = 'block';
+            } else {
+                teacherActionsSection.style.display = 'none';
+                teacherActionsView.style.display = 'none';
+                studentNavigationSection.style.display = 'block';
+                studentCoursesSection.style.display = 'block';
+                teacherCoursesSection.style.display = 'none';
+                studentAssessmentsSection.style.display = 'block';
+                teacherAssessmentsSection.style.display = 'none';
+                studentPYPsSection.style.display = 'block';
+                teacherPYPsSection.style.display = 'none';
+            }
+
+            authView.style.display = 'none';
+            appContainer.style.display = 'flex'; 
+            document.body.style.justifyContent = 'flex-start';
+            document.body.style.alignItems = 'flex-start';
+            document.body.style.padding = '0'; 
+            
+            // Show profile view directly after login
+            showProfileView();
+            
+            // Load data based on role
+            loadAssignments();
+            loadCourseMaterials();
+            if (role === 'teacher') {
+                loadAllSubmissions();
+                loadTeacherCourses();
+            } else {
+                loadAvailableCourses();
+                loadEnrolledCourses();
+            }
+            loadPYPsData();
+        }
+
+        function logout() {
+            localStorage.removeItem('currentLoggedInUser'); 
+            currentLoggedInUser = {};
+            userProfilePicture = null;
+            
+            appContainer.style.display = 'none';
+            authView.style.display = 'block';
+            document.body.style.justifyContent = 'center';
+            document.body.style.alignItems = 'center';
+            document.body.style.padding = '20px';
+            switchForm('login');
+        }
+
+        // Check for current user on page load
+        (function checkLoginState() {
+            const loggedInUserJson = localStorage.getItem('currentLoggedInUser');
+            if (loggedInUserJson) {
+                const user = JSON.parse(loggedInUserJson);
+                currentLoggedInUser = user;
+                showDashboard(user.username, user.role);
+            }
+        })();
+
+        // --- COURSE MANAGEMENT LOGIC ---
+
+        // Load available courses for students
+        async function loadAvailableCourses() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/courses/available`);
+                if (response.ok) {
+                    availableCourses = await response.json();
+                    renderAvailableCourses();
+                } else {
+                    throw new Error('Failed to fetch available courses');
+                }
+            } catch (error) {
+                console.error('Error loading available courses:', error);
+                // For demo, create sample courses
+                availableCourses = [
+                    {
+                        _id: '1',
+                        title: 'Web Development Fundamentals',
+                        description: 'Learn HTML, CSS, and JavaScript basics',
+                        duration: 12,
+                        teacher: 'Prof. Smith',
+                        enrolled: false
+                    },
+                    {
+                        _id: '2',
+                        title: 'Data Structures & Algorithms',
+                        description: 'Master essential computer science concepts',
+                        duration: 16,
+                        teacher: 'Dr. Johnson',
+                        enrolled: false
+                    },
+                    {
+                        _id: '3',
+                        title: 'Machine Learning Basics',
+                        description: 'Introduction to AI and ML concepts',
+                        duration: 14,
+                        teacher: 'Dr. Williams',
+                        enrolled: false
+                    }
+                ];
+                renderAvailableCourses();
+            }
+        }
+
+        // Load enrolled courses for students
+        async function loadEnrolledCourses() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/courses/enrolled/${currentLoggedInUser.username}`);
+                if (response.ok) {
+                    enrolledCourses = await response.json();
+                    renderEnrolledCourses();
+                } else {
+                    throw new Error('Failed to fetch enrolled courses');
+                }
+            } catch (error) {
+                console.error('Error loading enrolled courses:', error);
+                // For demo, create sample enrolled courses
+                enrolledCourses = [
+                    {
+                        _id: '1',
+                        title: 'Web Development Fundamentals',
+                        description: 'Learn HTML, CSS, and JavaScript basics',
+                        duration: 12,
+                        teacher: 'Prof. Smith',
+                        enrolled: true,
+                        enrollmentDate: '2023-09-01'
+                    }
+                ];
+                renderEnrolledCourses();
+            }
+        }
+
+        // Load teacher's courses
+        async function loadTeacherCourses() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/courses/teacher/${currentLoggedInUser.username}`);
+                if (response.ok) {
+                    teacherCourses = await response.json();
+                    renderTeacherCourses();
+                } else {
+                    throw new Error('Failed to fetch teacher courses');
+                }
+            } catch (error) {
+                console.error('Error loading teacher courses:', error);
+                // For demo, create sample teacher courses
+                teacherCourses = [
+                    {
+                        _id: '1',
+                        title: 'Web Development Fundamentals',
+                        description: 'Learn HTML, CSS, and JavaScript basics',
+                        duration: 12,
+                        teacher: currentLoggedInUser.username,
+                        studentsEnrolled: 25
+                    },
+                    {
+                        _id: '2',
+                        title: 'Advanced JavaScript',
+                        description: 'Deep dive into modern JavaScript concepts',
+                        duration: 10,
+                        teacher: currentLoggedInUser.username,
+                        studentsEnrolled: 18
+                    }
+                ];
+                renderTeacherCourses();
+            }
+        }
+
+        // Render available courses for students
+        function renderAvailableCourses() {
+            if (availableCourses.length === 0) {
+                availableCoursesList.innerHTML = '<p>No courses available at the moment.</p>';
+                return;
+            }
+
+            availableCoursesList.innerHTML = availableCourses.map(course => `
+                <div class="course-card">
+                    <div class="course-info">
+                        <h4>${course.title}</h4>
+                        <p>${course.description}</p>
+                        <p><strong>Duration:</strong> ${course.duration} weeks</p>
+                        <p><strong>Instructor:</strong> ${course.teacher}</p>
+                    </div>
+                    <button class="course-action-btn" onclick="enrollInCourse('${course._id}')">
+                        <i class="fas fa-user-plus"></i> Enroll
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Render enrolled courses for students
+        function renderEnrolledCourses() {
+            if (enrolledCourses.length === 0) {
+                enrolledCoursesList.innerHTML = '<p>You are not enrolled in any courses yet.</p>';
+                return;
+            }
+
+            enrolledCoursesList.innerHTML = enrolledCourses.map(course => `
+                <div class="course-card">
+                    <div class="course-info">
+                        <h4>${course.title}</h4>
+                        <p>${course.description}</p>
+                        <p><strong>Duration:</strong> ${course.duration} weeks</p>
+                        <p><strong>Instructor:</strong> ${course.teacher}</p>
+                        <p><strong>Enrolled on:</strong> ${course.enrollmentDate}</p>
+                    </div>
+                    <button class="course-action-btn" style="background-color: #6c757d;">
+                        <i class="fas fa-book"></i> Access
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Render teacher's courses
+        function renderTeacherCourses() {
+            if (teacherCourses.length === 0) {
+                teacherCoursesList.innerHTML = '<p>You have not created any courses yet.</p>';
+                return;
+            }
+
+            teacherCoursesList.innerHTML = teacherCourses.map(course => `
+                <div class="course-card">
+                    <div class="course-info">
+                        <h4>${course.title}</h4>
+                        <p>${course.description}</p>
+                        <p><strong>Duration:</strong> ${course.duration} weeks</p>
+                        <p><strong>Students Enrolled:</strong> ${course.studentsEnrolled}</p>
+                    </div>
+                    <div>
+                        <button class="course-action-btn" onclick="viewEnrollments('${course._id}')" style="background-color: #007bff; margin-right: 10px;">
+                            <i class="fas fa-users"></i> View Enrollments
+                        </button>
+                        <button class="course-action-btn" onclick="showCreateAssignmentModal('${course._id}')">
+                            <i class="fas fa-plus"></i> Add Assignment
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Switch between available and enrolled courses tabs
+        function switchCourseTab(tab) {
+            document.querySelectorAll('.course-tabs span').forEach(span => {
+                span.classList.remove('active-tab');
+            });
+            document.querySelectorAll('.course-list').forEach(list => {
+                list.classList.remove('active-course-list');
+            });
+
+            if (tab === 'available') {
+                document.querySelector('.course-tabs span:nth-child(1)').classList.add('active-tab');
+                availableCoursesList.classList.add('active-course-list');
+            } else {
+                document.querySelector('.course-tabs span:nth-child(2)').classList.add('active-tab');
+                enrolledCoursesList.classList.add('active-course-list');
+            }
+        }
+
+        // Enroll in a course
+        async function enrollInCourse(courseId) {
+            const course = availableCourses.find(c => c._id === courseId);
+            if (!course) return;
+
+            const enrollment = {
+                courseId,
+                student: currentLoggedInUser.username,
+                enrollmentDate: new Date().toISOString().split('T')[0]
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/enrollments`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(enrollment)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Successfully enrolled in the course!');
+                    // Update local state
+                    course.enrolled = true;
+                    enrolledCourses.push({
+                        ...course,
+                        enrollmentDate: enrollment.enrollmentDate
+                    });
+                    // Refresh views
+                    renderAvailableCourses();
+                    renderEnrolledCourses();
+                } else {
+                    alert(data.message || 'Failed to enroll in the course.');
+                }
+
+            } catch (error) {
+                handleFetchError(error, 'Course Enrollment');
+                // For demo, update local state
+                course.enrolled = true;
+                enrolledCourses.push({
+                    ...course,
+                    enrollmentDate: new Date().toISOString().split('T')[0]
+                });
+                alert('Successfully enrolled in the course! (Demo mode)');
+                renderAvailableCourses();
+                renderEnrolledCourses();
+            }
+        }
+
+        // View enrollments for a course (teacher)
+        async function viewEnrollments(courseId) {
+            const course = teacherCourses.find(c => c._id === courseId);
+            if (!course) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/enrollments/${courseId}`);
+                if (response.ok) {
+                    const enrollments = await response.json();
+                    renderEnrollmentsModal(course, enrollments);
+                } else {
+                    throw new Error('Failed to fetch enrollments');
+                }
+            } catch (error) {
+                console.error('Error loading enrollments:', error);
+                // For demo, create sample enrollments
+                const enrollments = [
+                    {
+                        _id: '1',
+                        student: 'student1',
+                        enrollmentDate: '2023-09-01'
+                    },
+                    {
+                        _id: '2',
+                        student: 'student2',
+                        enrollmentDate: '2023-09-02'
+                    },
+                    {
+                        _id: '3',
+                        student: 'student3',
+                        enrollmentDate: '2023-09-03'
+                    }
+                ];
+                renderEnrollmentsModal(course, enrollments);
+            }
+        }
+
+        // Render enrollments modal
+        function renderEnrollmentsModal(course, enrollments) {
+            const enrollmentsList = document.getElementById('enrollments-list');
+            
+            if (enrollments.length === 0) {
+                enrollmentsList.innerHTML = '<p>No students enrolled in this course yet.</p>';
+            } else {
+                enrollmentsList.innerHTML = enrollments.map(enrollment => `
+                    <div class="enrollment-item">
+                        <div class="enrollment-info">
+                            <h5>${enrollment.student}</h5>
+                            <p>Enrolled on: ${enrollment.enrollmentDate}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            enrollmentsModal.style.display = 'flex';
+        }
+
+        function closeEnrollmentsModal() {
+            enrollmentsModal.style.display = 'none';
+        }
+
+        // Show create course modal
+        function showCreateCourseModal() {
+            if (currentLoggedInUser.role === 'teacher') {
+                createCourseModal.style.display = 'flex';
+            } else {
+                alert("This action is only available for Teachers.");
+            }
+        }
+
+        function closeCreateCourseModal() {
+            createCourseModal.style.display = 'none';
+            createCourseForm.reset();
+        }
+
+        // Create new course
+        createCourseForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('course-title').value;
+            const description = document.getElementById('course-description').value;
+            const duration = document.getElementById('course-duration').value;
+            
+            const newCourse = {
+                title,
+                description,
+                duration,
+                teacher: currentLoggedInUser.username
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/courses`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newCourse)
+                });
+                
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Course created successfully!');
+                    closeCreateCourseModal();
+                    loadTeacherCourses();
+                } else {
+                    alert(data.message || 'Failed to create course.');
+                }
+
+            } catch (error) {
+                handleFetchError(error, 'Course Creation');
+                // For demo, add to local array
+                newCourse._id = Date.now().toString();
+                newCourse.studentsEnrolled = 0;
+                teacherCourses.push(newCourse);
+                alert('Course created successfully! (Demo mode)');
+                closeCreateCourseModal();
+                renderTeacherCourses();
+            }
+        });
+
+        // Load courses data based on role
+        function loadCoursesData() {
+            if (currentLoggedInUser.role === 'teacher') {
+                loadTeacherCourses();
+            } else {
+                loadAvailableCourses();
+                loadEnrolledCourses();
+            }
+        }
+
+        // --- ASSESSMENT MANAGEMENT LOGIC ---
+
+        // Load assessments data based on role
+        function loadAssessmentsData() {
+            if (currentLoggedInUser.role === 'teacher') {
+                loadTeacherAssessments();
+            } else {
+                loadStudentAssessments();
+            }
+        }
+
+        // Load student assessments
+        async function loadStudentAssessments() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/assignments/student/${currentLoggedInUser.username}`);
+                if (response.ok) {
+                    allAssignments = await response.json();
+                    renderStudentAssessments();
+                } else {
+                    throw new Error('Failed to fetch student assessments');
+                }
+            } catch (error) {
+                console.error('Error loading student assessments:', error);
+                // For demo, create sample assessments
+                allAssignments = [
+                    {
+                        _id: '1',
+                        title: 'HTML Basics Project',
+                        course: 'Web Development Fundamentals',
+                        description: 'Create a simple HTML page with headings, paragraphs, and links.',
+                        dueDate: '2023-12-15',
+                        maxGrade: 100,
+                        status: 'submitted',
+                        grade: 85
+                    },
+                    {
+                        _id: '2',
+                        title: 'CSS Layout Assignment',
+                        course: 'Web Development Fundamentals',
+                        description: 'Design a responsive layout using CSS Grid and Flexbox.',
+                        dueDate: '2023-12-20',
+                        maxGrade: 100,
+                        status: 'pending'
+                    },
+                    {
+                        _id: '3',
+                        title: 'JavaScript Calculator',
+                        course: 'Web Development Fundamentals',
+                        description: 'Build a functional calculator using JavaScript.',
+                        dueDate: '2024-01-05',
+                        maxGrade: 100,
+                        status: 'graded',
+                        grade: 92
+                    }
+                ];
+                renderStudentAssessments();
+            }
+        }
+
+        // Load teacher assessments
+        async function loadTeacherAssessments() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/assignments/teacher/${currentLoggedInUser.username}`);
+                if (response.ok) {
+                    allAssignments = await response.json();
+                    renderTeacherAssessments();
+                } else {
+                    throw new Error('Failed to fetch teacher assessments');
+                }
+            } catch (error) {
+                console.error('Error loading teacher assessments:', error);
+                // For demo, create sample assessments
+                allAssignments = [
+                    {
+                        _id: '1',
+                        title: 'HTML Basics Project',
+                        course: 'Web Development Fundamentals',
+                        description: 'Create a simple HTML page with headings, paragraphs, and links.',
+                        dueDate: '2023-12-15',
+                        maxGrade: 100,
+                        submissions: 25,
+                        graded: 20
+                    },
+                    {
+                        _id: '2',
+                        title: 'CSS Layout Assignment',
+                        course: 'Web Development Fundamentals',
+                        description: 'Design a responsive layout using CSS Grid and Flexbox.',
+                        dueDate: '2023-12-20',
+                        maxGrade: 100,
+                        submissions: 18,
+                        graded: 15
+                    },
+                    {
+                        _id: '3',
+                        title: 'JavaScript Calculator',
+                        course: 'Web Development Fundamentals',
+                        description: 'Build a functional calculator using JavaScript.',
+                        dueDate: '2024-01-05',
+                        maxGrade: 100,
+                        submissions: 22,
+                        graded: 22
+                    }
+                ];
+                renderTeacherAssessments();
+            }
+        }
+
+        // Render student assessments
+        function renderStudentAssessments() {
+            if (allAssignments.length === 0) {
+                studentAssessmentsList.innerHTML = '<p>No assessments available at the moment.</p>';
+                return;
+            }
+
+            // Update stats
+            const total = allAssignments.length;
+            const submitted = allAssignments.filter(a => a.status === 'submitted' || a.status === 'graded').length;
+            const pending = allAssignments.filter(a => a.status === 'pending').length;
+
+            document.getElementById('total-assessments').textContent = total;
+            document.getElementById('submitted-assessments').textContent = submitted;
+            document.getElementById('pending-assessments').textContent = pending;
+
+            studentAssessmentsList.innerHTML = allAssignments.map(assignment => {
+                let statusBadge = '';
+                if (assignment.status === 'submitted') {
+                    statusBadge = '<div class="sidebar-assignment-status status-submitted">Submitted</div>';
+                } else if (assignment.status === 'graded') {
+                    statusBadge = `<div class="sidebar-assignment-status status-graded">Graded: ${assignment.grade}%</div>`;
+                } else {
+                    statusBadge = '<div class="sidebar-assignment-status status-pending">Not Submitted</div>';
+                }
+
+                return `
+                    <div class="assessment-card" onclick="${assignment.status === 'pending' ? `submitAssignment('${assignment._id}')` : '#'}">
+                        <div class="assessment-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h4>${assignment.title}</h4>
+                        <p><strong>Course:</strong> ${assignment.course}</p>
+                        <p><strong>Due:</strong> ${assignment.dueDate}</p>
+                        <p>${assignment.description}</p>
+                        ${statusBadge}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render teacher assessments
+        function renderTeacherAssessments() {
+            if (allAssignments.length === 0) {
+                teacherAssessmentsList.innerHTML = '<p>You have not created any assessments yet.</p>';
+                return;
+            }
+
+            teacherAssessmentsList.innerHTML = allAssignments.map(assignment => `
+                <div class="assessment-card" onclick="viewSubmissions('${assignment._id}')">
+                    <div class="assessment-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h4>${assignment.title}</h4>
+                    <p><strong>Course:</strong> ${assignment.course}</p>
+                    <p><strong>Due:</strong> ${assignment.dueDate}</p>
+                    <p>${assignment.description}</p>
+                    <div class="assessment-stats">
+                        <p><strong>Submissions:</strong> ${assignment.submissions || 0}</p>
+                        <p><strong>Graded:</strong> ${assignment.graded || 0}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- ASSESSMENT SUBMISSION AND GRADING LOGIC ---
+
+        // Submit assessment (for students)
+        function submitAssignment(assignmentId) {
+            const assignment = allAssignments.find(a => a._id === assignmentId);
+            if (!assignment) return;
+            
+            currentAssessmentToSubmit = assignment;
+            
+            // Populate submission modal
+            document.getElementById('submission-text').value = '';
+            document.getElementById('submission-file').value = '';
+            
+            submissionModal.style.display = 'flex';
+        }
+
+        function closeSubmissionModal() {
+            submissionModal.style.display = 'none';
+            currentAssessmentToSubmit = null;
+        }
+
+        // Handle assessment submission
+        submissionForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!currentAssessmentToSubmit) return;
+            
+            const submissionText = document.getElementById('submission-text').value;
+            const submissionFile = document.getElementById('submission-file').files[0];
+            
+            const submission = {
+                assignmentId: currentAssessmentToSubmit._id,
+                assignmentTitle: currentAssessmentToSubmit.title,
+                student: currentLoggedInUser.username,
+                submission: submissionText,
+                submittedAt: new Date().toISOString(),
+                status: 'submitted'
+            };
+            
+            // Handle file upload if present
+            if (submissionFile) {
+                // In a real app, you would upload the file to a server
+                submission.fileName = submissionFile.name;
+                submission.fileSize = submissionFile.size;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/submissions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(submission)
+                });
+                
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Assessment submitted successfully!');
+                    closeSubmissionModal();
+                    
+                    // Update local state
+                    currentAssessmentToSubmit.status = 'submitted';
+                    currentAssessmentToSubmit.submissionId = data.submissionId;
+                    
+                    // Refresh assessments view
+                    loadAssessmentsData();
+                } else {
+                    alert(data.message || 'Failed to submit assessment.');
+                }
+
+            } catch (error) {
+                handleFetchError(error, 'Assessment Submission');
+                // For demo, update local state
+                currentAssessmentToSubmit.status = 'submitted';
+                currentAssessmentToSubmit.submissionId = Date.now().toString();
+                alert('Assessment submitted successfully! (Demo mode)');
+                closeSubmissionModal();
+                loadAssessmentsData();
+            }
+        });
+
+        // View submissions for an assessment (for teachers)
+        async function viewSubmissions(assignmentId) {
+            const assignment = allAssignments.find(a => a._id === assignmentId);
+            if (!assignment) return;
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/submissions/assignment/${assignmentId}`);
+                if (response.ok) {
+                    const submissions = await response.json();
+                    renderSubmissionsModal(assignment, submissions);
+                } else {
+                    throw new Error('Failed to fetch submissions');
+                }
+            } catch (error) {
+                console.error('Error loading submissions:', error);
+                // For demo, create sample submissions
+                const submissions = [
+                    {
+                        _id: '1',
+                        student: 'student1',
+                        submission: 'This is my submission for the assignment. I have completed all the requirements as specified in the instructions.',
+                        submittedAt: '2023-12-10T10:30:00Z',
+                        status: 'submitted'
+                    },
+                    {
+                        _id: '2',
+                        student: 'student2',
+                        submission: 'I have completed the assignment as requested. Please find my work attached below.',
+                        submittedAt: '2023-12-11T14:45:00Z',
+                        status: 'graded',
+                        grade: 85,
+                        feedback: 'Good work, but could use more detail in section 3.'
+                    },
+                    {
+                        _id: '3',
+                        student: 'student3',
+                        submission: 'Here is my submission. Please review and provide feedback.',
+                        submittedAt: '2023-12-12T09:15:00Z',
+                        status: 'submitted'
+                    }
+                ];
+                renderSubmissionsModal(assignment, submissions);
+            }
+        }
+
+        // Render submissions modal
+        function renderSubmissionsModal(assignment, submissions) {
+            const submissionsList = document.getElementById('submissions-list');
+            
+            if (submissions.length === 0) {
+                submissionsList.innerHTML = '<div class="no-submissions">No submissions yet for this assessment.</div>';
+            } else {
+                submissionsList.innerHTML = submissions.map(submission => {
+                    const submittedDate = new Date(submission.submittedAt).toLocaleDateString();
+                    let statusBadge = '';
+                    let actionButton = '';
+                    
+                    if (submission.status === 'graded') {
+                        statusBadge = `<span style="color: #28a745; font-weight: bold;">Graded: ${submission.grade}/${assignment.maxGrade}</span>`;
+                        actionButton = `<button class="action-btn view-btn" onclick="viewSubmission('${submission._id}')">View</button>`;
+                    } else {
+                        statusBadge = '<span style="color: #ffc107; font-weight: bold;">Submitted</span>';
+                        actionButton = `<button class="action-btn grade-btn" onclick="gradeSubmission('${submission._id}')">Grade</button>`;
+                    }
+                    
+                    return `
+                        <div class="submission-card">
+                            <div class="submission-card-header">
+                                <div class="submission-card-student">${submission.student}</div>
+                                <div class="submission-card-date">${submittedDate}</div>
+                            </div>
+                            <div class="submission-card-content">
+                                ${submission.submission.substring(0, 100)}...
+                            </div>
+                            <div>
+                                ${statusBadge}
+                                <div class="submission-actions">
+                                    ${actionButton}
+                                    <button class="action-btn view-btn" onclick="viewSubmission('${submission._id}')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            submissionsModal.style.display = 'flex';
+        }
+
+        function closeSubmissionsModal() {
+            submissionsModal.style.display = 'none';
+        }
+
+        // Grade a submission
+        async function gradeSubmission(submissionId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/submissions/${submissionId}`);
+                if (response.ok) {
+                    const submission = await response.json();
+                    renderGradeModal(submission);
+                } else {
+                    throw new Error('Failed to fetch submission details');
+                }
+            } catch (error) {
+                console.error('Error loading submission details:', error);
+                // For demo, create a sample submission
+                const submission = {
+                    _id: submissionId,
+                    student: 'student1',
+                    assignmentTitle: 'Sample Assignment',
+                    submission: 'This is a sample submission for grading. The student has completed all requirements as specified.',
+                    submittedAt: '2023-12-10T10:30:00Z',
+                    status: 'submitted'
+                };
+                renderGradeModal(submission);
+            }
+        }
+
+        // Render grade modal
+        function renderGradeModal(submission) {
+            const submissionDetails = document.getElementById('grade-submission-details');
+            
+            submissionDetails.innerHTML = `
+                <h4>Submission from ${submission.student}</h4>
+                <p><strong>Assignment:</strong> ${submission.assignmentTitle}</p>
+                <p><strong>Submitted:</strong> ${new Date(submission.submittedAt).toLocaleString()}</p>
+                <div style="margin-top: 10px;">
+                    <strong>Submission Content:</strong>
+                    <p>${submission.submission}</p>
+                </div>
+            `;
+            
+            // Set up grade form
+            document.getElementById('grade-score').value = '';
+            document.getElementById('grade-feedback').value = '';
+            
+            // Store submission ID for grading
+            gradeForm.dataset.submissionId = submission._id;
+            
+            gradeModal.style.display = 'flex';
+        }
+
+        function closeGradeModal() {
+            gradeModal.style.display = 'none';
+            gradeForm.reset();
+            delete gradeForm.dataset.submissionId;
+        }
+
+        // Submit grade
+        gradeForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submissionId = gradeForm.dataset.submissionId;
+            const score = document.getElementById('grade-score').value;
+            const feedback = document.getElementById('grade-feedback').value;
+            
+            const gradeData = {
+                grade: score,
+                feedback,
+                status: 'graded'
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/submissions/${submissionId}/grade`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(gradeData)
+                });
+                
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Grade submitted successfully!');
+                    closeGradeModal();
+                    closeSubmissionsModal();
+                    
+                    // Refresh assessments data
+                    loadAssessmentsData();
+                } else {
+                    alert(data.message || 'Failed to submit grade.');
+                }
+
+            } catch (error) {
+                handleFetchError(error, 'Grade Submission');
+                alert('Grade submitted successfully! (Demo mode)');
+                closeGradeModal();
+                closeSubmissionsModal();
+                loadAssessmentsData();
+            }
+        });
+
+        // View submission details
+        async function viewSubmission(submissionId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/submissions/${submissionId}`);
+                if (response.ok) {
+                    const submission = await response.json();
+                    alert(`Submission from ${submission.student}:\n\n${submission.submission}\n\nGrade: ${submission.grade || 'Not graded yet'}\nFeedback: ${submission.feedback || 'No feedback yet'}`);
+                } else {
+                    throw new Error('Failed to fetch submission details');
+                }
+            } catch (error) {
+                console.error('Error loading submission details:', error);
+                alert('Submission details:\n\nThis is a sample submission.\n\nGrade: 85/100\nFeedback: Good work, but could use more detail in section 3.');
+            }
+        }
+
+        // Show create assignment modal
+        function showCreateAssignmentModal(courseId) {
+            if (currentLoggedInUser.role === 'teacher') {
+                // Populate course dropdown
+                const courseSelect = document.getElementById('assignment-course');
+                courseSelect.innerHTML = '<option value="" disabled selected>Select a course</option>';
+                
+                teacherCourses.forEach(course => {
+                    const option = document.createElement('option');
+                    option.value = course._id;
+                    option.textContent = course.title;
+                    if (courseId && course._id === courseId) {
+                        option.selected = true;
+                    }
+                    courseSelect.appendChild(option);
+                });
+                
+                createAssignmentModal.style.display = 'flex';
+            } else {
+                alert("This action is only available for Teachers.");
+            }
+        }
+
+        function closeCreateAssignmentModal() {
+            createAssignmentModal.style.display = 'none';
+            createAssignmentForm.reset();
+        }
+
+        // Create new assignment
+        createAssignmentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('assignment-title').value;
+            const courseId = document.getElementById('assignment-course').value;
+            const description = document.getElementById('assignment-description').value;
+            const dueDate = document.getElementById('assignment-due-date').value;
+            const maxGrade = document.getElementById('assignment-max-grade').value;
+            
+            const course = teacherCourses.find(c => c._id === courseId);
+            if (!course) {
+                alert('Invalid course selected');
+                return;
+            }
+            
+            const newAssignment = {
+                title,
+                course: course.title,
+                courseId,
+                description,
+                dueDate,
+                maxGrade,
+                teacher: currentLoggedInUser.username
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/assignments`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newAssignment)
+                });
+                
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Assignment created successfully!');
+                    closeCreateAssignmentModal();
+                    loadAssessmentsData();
+                } else {
+                    alert(data.message || 'Failed to create assignment.');
+                }
+
+            } catch (error) {
+                handleFetchError(error, 'Assignment Creation');
+                // For demo, add to local array
+                newAssignment._id = Date.now().toString();
+                newAssignment.submissions = 0;
+                newAssignment.graded = 0;
+                allAssignments.push(newAssignment);
+                alert('Assignment created successfully! (Demo mode)');
+                closeCreateAssignmentModal();
+                loadAssessmentsData();
+            }
+        });
+
+        // --- PYP MANAGEMENT LOGIC ---
+
+        // Load PYPs data based on role
+        function loadPYPsData() {
+            if (currentLoggedInUser.role === 'teacher') {
+                loadTeacherPYPs();
+            } else {
+                loadStudentPYPs();
+            }
+        }
+
+        // Load student PYPs
+        async function loadStudentPYPs() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/pyps`);
+                if (response.ok) {
+                    allPYPs = await response.json();
+                    renderStudentPYPs();
+                } else {
+                    throw new Error('Failed to fetch PYPs');
+                }
+            } catch (error) {
+                console.error('Error loading PYPs:', error);
+                // For demo, create sample PYPs
+                allPYPs = [
+                    {
+                        _id: '1',
+                        title: 'Computer Science Final Exam 2022',
+                        course: 'Web Development Fundamentals',
+                        year: 2022,
+                        fileName: 'cs_final_2022.pdf',
+                        fileSize: '2.5 MB',
+                        uploadedBy: 'Prof. Smith',
+                        uploadedAt: '2023-01-15'
+                    },
+                    {
+                        _id: '2',
+                        title: 'Data Structures Midterm 2021',
+                        course: 'Data Structures & Algorithms',
+                        year: 2021,
+                        fileName: 'ds_midterm_2021.pdf',
+                        fileSize: '1.8 MB',
+                        uploadedBy: 'Dr. Johnson',
+                        uploadedAt: '2023-01-10'
+                    },
+                    {
+                        _id: '3',
+                        title: 'Mathematics Final Exam 2020',
+                        course: 'Advanced Mathematics',
+                        year: 2020,
+                        fileName: 'math_final_2020.pdf',
+                        fileSize: '3.2 MB',
+                        uploadedBy: 'Dr. Williams',
+                        uploadedAt: '2023-01-05'
+                    }
+                ];
+                renderStudentPYPs();
+            }
+        }
+
+        // Load teacher PYPs
+        async function loadTeacherPYPs() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/pyps/teacher/${currentLoggedInUser.username}`);
+                if (response.ok) {
+                    allPYPs = await response.json();
+                    renderTeacherPYPs();
+                } else {
+                    throw new Error('Failed to fetch teacher PYPs');
+                }
+            } catch (error) {
+                console.error('Error loading teacher PYPs:', error);
+                // For demo, create sample PYPs
+                allPYPs = [
+                    {
+                        _id: '1',
+                        title: 'Computer Science Final Exam 2022',
+                        course: 'Web Development Fundamentals',
+                        year: 2022,
+                        fileName: 'cs_final_2022.pdf',
+                        fileSize: '2.5 MB',
+                        uploadedBy: currentLoggedInUser.username,
+                        uploadedAt: '2023-01-15',
+                        downloads: 45
+                    },
+                    {
+                        _id: '2',
+                        title: 'Web Development Midterm 2021',
+                        course: 'Web Development Fundamentals',
+                        year: 2021,
+                        fileName: 'wd_midterm_2021.pdf',
+                        fileSize: '1.8 MB',
+                        uploadedBy: currentLoggedInUser.username,
+                        uploadedAt: '2023-01-10',
+                        downloads: 32
+                    }
+                ];
+                renderTeacherPYPs();
+            }
+        }
+
+        // Render student PYPs
+        function renderStudentPYPs() {
+            if (allPYPs.length === 0) {
+                studentPYPsList.innerHTML = '<p>No previous year papers available at the moment.</p>';
+                return;
+            }
+
+            studentPYPsList.innerHTML = allPYPs.map(pyp => `
+                <div class="pyp-card" onclick="downloadPYP('${pyp._id}')">
+                    <div class="pyp-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h4>${pyp.title}</h4>
+                    <p><strong>Course:</strong> ${pyp.course}</p>
+                    <p><strong>Year:</strong> ${pyp.year}</p>
+                    <p><strong>Uploaded by:</strong> ${pyp.uploadedBy}</p>
+                    <p><strong>File size:</strong> ${pyp.fileSize}</p>
+                    <div class="course-action-btn">Download</div>
+                </div>
+            `).join('');
+        }
+
+        // Render teacher PYPs
+        function renderTeacherPYPs() {
+            if (allPYPs.length === 0) {
+                teacherPYPsList.innerHTML = '<p>You have not uploaded any previous year papers yet.</p>';
+                return;
+            }
+
+            teacherPYPsList.innerHTML = allPYPs.map(pyp => `
+                <div class="pyp-card">
+                    <div class="pyp-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h4>${pyp.title}</h4>
+                    <p><strong>Course:</strong> ${pyp.course}</p>
+                    <p><strong>Year:</strong> ${pyp.year}</p>
+                    <p><strong>File size:</strong> ${pyp.fileSize}</p>
+                    <p><strong>Downloads:</strong> ${pyp.downloads || 0}</p>
+                    <div class="course-action-btn" onclick="downloadPYP('${pyp._id}')">Download</div>
+                </div>
+            `).join('');
+        }
+
+        // Show upload PYP modal
+        function showUploadPYPModal() {
+            if (currentLoggedInUser.role === 'teacher') {
+                // Populate course dropdown
+                const courseSelect = document.getElementById('pyp-course');
+                courseSelect.innerHTML = '<option value="" disabled selected>Select a course</option>';
+                
+                teacherCourses.forEach(course => {
+                    const option = document.createElement('option');
+                    option.value = course._id;
+                    option.textContent = course.title;
+                    courseSelect.appendChild(option);
+                });
+                
+                uploadPYPModal.style.display = 'flex';
+            } else {
+                alert("This action is only available for Teachers.");
+            }
+        }
+
+        function closeUploadPYPModal() {
+            uploadPYPModal.style.display = 'none';
+            uploadPYPForm.reset();
+        }
+
+        // Upload new PYP
+        uploadPYPForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('pyp-title').value;
+            const courseId = document.getElementById('pyp-course').value;
+            const year = document.getElementById('pyp-year').value;
+            const file = document.getElementById('pyp-file').files[0];
+            
+            const course = teacherCourses.find(c => c._id === courseId);
+            if (!course) {
+                alert('Invalid course selected');
+                return;
+            }
+            
+            if (!file) {
+                alert('Please select a file to upload');
+                return;
+            }
+            
+            const newPYP = {
+                title,
+                course: course.title,
+                courseId,
+                year,
+                fileName: file.name,
+                fileSize: (file.size / (1024 * 1024)).toFixed(2) + ' MB',
+                uploadedBy: currentLoggedInUser.username,
+                uploadedAt: new Date().toISOString().split('T')[0]
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/pyps`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newPYP)
+                });
+                
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Previous year paper uploaded successfully!');
+                    closeUploadPYPModal();
+                    loadPYPsData();
+                } else {
+                    alert(data.message || 'Failed to upload PYP.');
+                }
+
+            } catch (error) {
+                handleFetchError(error, 'PYP Upload');
+                // For demo, add to local array
+                newPYP._id = Date.now().toString();
+                newPYP.downloads = 0;
+                allPYPs.push(newPYP);
+                alert('Previous year paper uploaded successfully! (Demo mode)');
+                closeUploadPYPModal();
+                loadPYPsData();
+            }
+        });
+
+        // Download PYP
+        function downloadPYP(pypId) {
+            const pyp = allPYPs.find(p => p._id === pypId);
+            if (!pyp) return;
+            
+            // In a real app, this would download the actual file
+            // For demo, we'll just show a success message
+            alert(`Downloading: ${pyp.title}\n\nThis would download the file in a real application.`);
+            
+            // Update download count for teachers
+            if (currentLoggedInUser.role === 'teacher') {
+                pyp.downloads = (pyp.downloads || 0) + 1;
+                renderTeacherPYPs();
+            }
+        }
+
+        // --- EXISTING FUNCTIONALITY (simplified for demo) ---
+
+        function showMockTestModal() {
+            mockTestModal.style.display = 'flex';
+        }
+
+        function closeMockTestModal() {
+            mockTestModal.style.display = 'none';
+        }
+
+        function showPostAttendanceModal() {
+            if (currentLoggedInUser.role === 'teacher') {
+                postAttendanceModal.style.display = 'flex';
+            } else {
+                alert("This action is only available for Teachers.");
+            }
+        }
+
+        function closePostAttendanceModal() {
+            postAttendanceModal.style.display = 'none';
+        }
+
+        // Demo functions for other features
+        function loadAssignments() {
+            // Demo implementation
+            console.log('Loading assignments...');
+        }
+
+        function loadCourseMaterials() {
+            // Demo implementation
+            console.log('Loading course materials...');
+        }
+
+        function loadAllSubmissions() {
+            // Demo implementation
+            console.log('Loading all submissions...');
+        }
+
+        function downloadMaterial(materialId) {
+            alert(`Downloading material ${materialId}...`);
+        }
+
+        // Mock Test functionality (simplified)
+        mockTestForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const topic = document.getElementById('test-topic').value;
+            const numQuestions = document.getElementById('num-questions').value;
+            
+            // Show loading indicator
+            loadingIndicator.style.display = 'block';
+            quizForm.style.display = 'none';
+            
+            // Simulate AI generation delay
+            setTimeout(() => {
+                // For demo, create simple questions
+                currentTest = generateMockTest(topic, numQuestions);
+                currentTopic = topic;
+                
+                // Display the test
+                displayTest(currentTest, topic);
+                
+                // Hide loading, show quiz
+                loadingIndicator.style.display = 'none';
+                quizForm.style.display = 'block';
+            }, 2000);
+            
+            closeMockTestModal();
+        });
+
+        function generateMockTest(topic, numQuestions) {
+            const questions = [];
+            for (let i = 1; i <= numQuestions; i++) {
+                questions.push({
+                    id: i,
+                    question: `Question ${i} about ${topic}: What is the correct answer?`,
+                    options: [
+                        `Option A for question ${i}`,
+                        `Option B for question ${i}`,
+                        `Option C for question ${i}`,
+                        `Option D for question ${i}`
+                    ],
+                    correctAnswer: Math.floor(Math.random() * 4) // Random correct answer for demo
+                });
+            }
+            return questions;
+        }
+
+        function displayTest(test, topic) {
+            setAppView('test-view');
+            document.getElementById('test-topic-display').textContent = topic;
+            
+            questionsContainer.innerHTML = '';
+            test.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question-item';
+                questionElement.innerHTML = `
+                    <p>${q.question}</p>
+                    ${q.options.map((option, optIndex) => `
+                        <label>
+                            <input type="radio" name="question-${q.id}" value="${optIndex}">
+                            ${option}
+                        </label>
+                    `).join('')}
+                `;
+                questionsContainer.appendChild(questionElement);
+            });
+        }
+
+        quizForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Calculate score
+            let score = 0;
+            currentTest.forEach(q => {
+                const selectedOption = document.querySelector(`input[name="question-${q.id}"]:checked`);
+                if (selectedOption && parseInt(selectedOption.value) === q.correctAnswer) {
+                    score++;
+                }
+            });
+            
+            // Display results
+            setAppView('results-view');
+            document.getElementById('result-topic-display').textContent = currentTopic;
+            document.getElementById('score-numerator').textContent = score;
+            document.getElementById('score-denominator').textContent = currentTest.length;
+            
+            // Provide feedback
+            const percentage = (score / currentTest.length) * 100;
+            let feedback = '';
+            if (percentage >= 80) {
+                feedback = 'Excellent work! You have a strong understanding of this topic.';
+            } else if (percentage >= 60) {
+                feedback = 'Good job! You have a decent understanding but could use some review.';
+            } else {
+                feedback = 'Keep studying! Review the material and try again.';
+            }
+            document.getElementById('feedback-message').textContent = feedback;
+        });
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const loggedInUser = localStorage.getItem('currentLoggedInUser');
+            if (loggedInUser) {
+                const user = JSON.parse(loggedInUser);
+                currentLoggedInUser = user;
+                showDashboard(user.username, user.role);
+            }
+        });
+    </script>
+</body>
+</html>
